@@ -1,26 +1,26 @@
-- [Configuration with `ccflow`](#configuration-with-ccflow)
-  - [Pydantic for Configuration](#pydantic-for-configuration)
-    - [Basic Config with BaseModel](#basic-config-with-basemodel)
-    - [Hierarchical Configs](#hierarchical-configs)
-    - [Serializing Configs](#serializing-configs)
-    - [Config Inheritance and Templatization](#config-inheritance-and-templatization)
-  - [Registering Configurations](#registering-configurations)
-    - [The Model Registry](#the-model-registry)
-    - [Dependencies and Dependency Injection](#dependencies-and-dependency-injection)
-    - [Integration with `hydra`](#integration-with-hydra)
-  - [Advanced Config Examples](#advanced-config-examples)
-    - [Custom Validation and Coercion](#custom-validation-and-coercion)
-    - [Jinja Templates and SQL Queries](#jinja-templates-and-sql-queries)
-    - [Polars Expressions](#polars-expressions)
-    - [Numpy Arrays](#numpy-arrays)
-    - [Arbitrary Types](#arbitrary-types)
-    - [Loading Objects by Path](#loading-objects-by-path)
-  - [Using Configuration](#using-configuration)
-    - [Adding a `__call__` method](#adding-a-__call__-method)
-    - [Example: Reading a file](#example-reading-a-file)
-    - [Example: Custom publisher](#example-custom-publisher)
-    - [Example: Simple data pipeline in polars](#example-simple-data-pipeline-in-polars)
-    - [Example: Gaussian process regression in sklearn](#example-gaussian-process-regression-in-sklearn)
+*   [Configuration with `ccflow`](#configuration-with-ccflow)
+    *   [Pydantic for Configuration](#pydantic-for-configuration)
+        *   [Basic Config with BaseModel](#basic-config-with-basemodel)
+        *   [Hierarchical Configs](#hierarchical-configs)
+        *   [Serializing Configs](#serializing-configs)
+        *   [Config Inheritance and Templatization](#config-inheritance-and-templatization)
+    *   [Registering Configurations](#registering-configurations)
+        *   [The Model Registry](#the-model-registry)
+        *   [Dependencies and Dependency Injection](#dependencies-and-dependency-injection)
+        *   [Integration with `hydra`](#integration-with-hydra)
+    *   [Advanced Config Examples](#advanced-config-examples)
+        *   [Custom Validation and Coercion](#custom-validation-and-coercion)
+        *   [Jinja Templates and SQL Queries](#jinja-templates-and-sql-queries)
+        *   [Polars Expressions](#polars-expressions)
+        *   [Numpy Arrays](#numpy-arrays)
+        *   [Arbitrary Types](#arbitrary-types)
+        *   [Loading Objects by Path](#loading-objects-by-path)
+    *   [Using Configuration](#using-configuration)
+        *   [Adding a `__call__` method](#adding-a-__call__-method)
+        *   [Example: Reading a file](#example-reading-a-file)
+        *   [Example: Custom publisher](#example-custom-publisher)
+        *   [Example: Simple data pipeline in polars](#example-simple-data-pipeline-in-polars)
+        *   [Example: Gaussian process regression in sklearn](#example-gaussian-process-regression-in-sklearn)
 
 # Configuration with `ccflow`
 
@@ -473,7 +473,7 @@ absolute_path = Path(ccflow.examples.__file__).parent / "config/conf.yaml"
 root.load_config_from_path(path=absolute_path, config_key="registry")
 ```
 
-The "config_key" argument in the function call above points to the subset of the hydra configs to load into the registry, as there may be parts of the config which you do not which to load into the registry (such as configuration of hydra itself, or potentially other global configuration variables that are only meant to exist in the file layer).
+The "config\_key" argument in the function call above points to the subset of the hydra configs to load into the registry, as there may be parts of the config which you do not which to load into the registry (such as configuration of hydra itself, or potentially other global configuration variables that are only meant to exist in the file layer).
 
 It is out-of-scope for this tutorial to cover the various ways in which hydra can be used to generate configs, but please check out their [documentation](https://hydra.cc/docs/intro/) for more information.
 
@@ -677,12 +677,12 @@ print("Separator: ", config.separator.object)
 
 ccflow.compose offers small, focused helpers for interacting with the registry and Python-backed defaults:
 
-- `model_alias(model_name)`: resolve a model instance by string name from the active registry.
-- `update_from_template(base, update=None, target_class=None)`: construct a new instance or dict by shallow-copying `base` and applying updates.
-  - If `base` is a registry alias, you can pass either the alias string directly (e.g., `base: "my_model"`) or use `_target_: ccflow.compose.model_alias` form.
-  - If `base` is a dict, returns the updated dict. If `target_class` is provided (type or import path), constructs that type with the updated fields.
-  - Shallow copy ensures nested BaseModel identity is preserved.
-- `from_python(py_object_path, indexer=None)`: resolve any Python object by import path. Optionally provide `indexer` (a list of keys) to index into the object in order; no safety checks are performed and indexing errors will propagate.
+*   `model_alias(model_name)`: resolve a model instance by string name from the active registry.
+*   `update_from_template(base, update=None, target_class=None)`: construct a new instance or dict by shallow-copying `base` and applying updates.
+    *   If `base` is a registry alias, you can pass either the alias string directly (e.g., `base: "my_model"`) or use `_target_: ccflow.compose.model_alias` form.
+    *   If `base` is a dict, returns the updated dict. If `target_class` is provided (type or import path), constructs that type with the updated fields.
+    *   Shallow copy ensures nested BaseModel identity is preserved.
+*   `from_python(py_object_path, indexer=None)`: resolve any Python object by import path. Optionally provide `indexer` (a list of keys) to index into the object in order; no safety checks are performed and indexing errors will propagate.
 
 ## Using Configuration
 
@@ -690,9 +690,9 @@ With the ability to define arbitrarily complex configuration structures followin
 
 One option is simply to access the relevant config information from the root registry whenever it is needed in the code. This method is **fragile** and **strongly discouraged**. It is equivalent to using global variables throughout the code, which has the following problems
 
-- Causes very tight coupling between parts of the code, and adds dependencies everywhere on, i.e. the naming and structure of the configuration, which may need to change frequently to stay organized
-- Since every configuration option is available to every piece of code, it makes it difficult to reason about which code depends on which parts of configuration. One of the original design goals was to make it very easy to remove un-needed configuration classes (i.e. for unused/unsuccessful experimentation)
-- Because configurations are mutable (by design), using them everywhere makes it harder to reason about the state of the system (nothing is "pure" or "const correct" any more). It would be better to separate the parts of the code that depend on configuration (and are subject to change) from those that do not (i.e. analytics, pure/idempotent functions, etc)
+*   Causes very tight coupling between parts of the code, and adds dependencies everywhere on, i.e. the naming and structure of the configuration, which may need to change frequently to stay organized
+*   Since every configuration option is available to every piece of code, it makes it difficult to reason about which code depends on which parts of configuration. One of the original design goals was to make it very easy to remove un-needed configuration classes (i.e. for unused/unsuccessful experimentation)
+*   Because configurations are mutable (by design), using them everywhere makes it harder to reason about the state of the system (nothing is "pure" or "const correct" any more). It would be better to separate the parts of the code that depend on configuration (and are subject to change) from those that do not (i.e. analytics, pure/idempotent functions, etc)
 
 ### Adding a `__call__` method
 
@@ -919,7 +919,7 @@ assert "My Index Row" in root["TopK Profit residuals"]().collect_schema().names(
 
 ### Example: Gaussian process regression in sklearn
 
-Gaussian Processes (GP) are a generic supervised learning method designed to solve non-linear regression and probabilistic classification problems. The GaussianProcessRegressor in `sklearn` implements Gaussian processes (GP) for regression purposes. For this, the prior of the GP needs to be specified. The prior mean is assumed to be constant and zero (for normalize_y=False) or the training data’s mean (for normalize_y=True). The prior’s covariance is specified by passing a kernel object.
+Gaussian Processes (GP) are a generic supervised learning method designed to solve non-linear regression and probabilistic classification problems. The GaussianProcessRegressor in `sklearn` implements Gaussian processes (GP) for regression purposes. For this, the prior of the GP needs to be specified. The prior mean is assumed to be constant and zero (for normalize\_y=False) or the training data’s mean (for normalize\_y=True). The prior’s covariance is specified by passing a kernel object.
 
 In the example below, we see how `ccflow` can be used to configure a GP Regression (including the kernel object). Even though the kernel object is not a Pydantic type, we can still configure it in this framework.
 

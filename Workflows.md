@@ -1,22 +1,22 @@
-- [Workflows with `ccflow`](#workflows-with-ccflow)
-  - [Result Type](#result-type)
-    - [`GenericResult`](#genericresult)
-    - [Common Result Types](#common-result-types)
-    - [Custom Results](#custom-results)
-  - [Context](#context)
-    - [`NullContext`](#nullcontext)
-    - [`GenericContext`](#genericcontext)
-    - [Common Context Types](#common-context-types)
-    - [Custom Contexts](#custom-contexts)
-    - [Properties](#properties)
-  - [Callable Models](#callable-models)
-    - [Type Checking](#type-checking)
-    - [Flow Decorator](#flow-decorator)
-    - [Metadata](#metadata)
-  - [Evaluators](#evaluators)
-    - [In-memory Caching](#in-memory-caching)
-    - [Graph Evaluation](#graph-evaluation)
-    - [User Defined Evaluators](#user-defined-evaluators)
+*   [Workflows with `ccflow`](#workflows-with-ccflow)
+    *   [Result Type](#result-type)
+        *   [`GenericResult`](#genericresult)
+        *   [Common Result Types](#common-result-types)
+        *   [Custom Results](#custom-results)
+    *   [Context](#context)
+        *   [`NullContext`](#nullcontext)
+        *   [`GenericContext`](#genericcontext)
+        *   [Common Context Types](#common-context-types)
+        *   [Custom Contexts](#custom-contexts)
+        *   [Properties](#properties)
+    *   [Callable Models](#callable-models)
+        *   [Type Checking](#type-checking)
+        *   [Flow Decorator](#flow-decorator)
+        *   [Metadata](#metadata)
+    *   [Evaluators](#evaluators)
+        *   [In-memory Caching](#in-memory-caching)
+        *   [Graph Evaluation](#graph-evaluation)
+        *   [User Defined Evaluators](#user-defined-evaluators)
 
 # Workflows with `ccflow`
 
@@ -24,9 +24,9 @@ As described in the [Workflow Design Goals](Design-Goals#workflow-design-goals),
 
 In `ccflow` we formalize this pattern, by introducing the following
 
-- a "Result" type to hold the results of workflow steps
-- a "Context" type to parameterize workflows, allowing them to be templatized and dynamically configured at runtime
-- a "Flow" decorator to allow the framework to inject additional functionality (type checking, logging, caching, etc.) behind the scenes
+*   a "Result" type to hold the results of workflow steps
+*   a "Context" type to parameterize workflows, allowing them to be templatized and dynamically configured at runtime
+*   a "Flow" decorator to allow the framework to inject additional functionality (type checking, logging, caching, etc.) behind the scenes
 
 ## Result Type
 
@@ -350,10 +350,10 @@ Behind the `@Flow.call` decorator is where all the magic lives, including advanc
 
 The behavior of the `@Flow.call` decorator can be controlled in several ways:
 
-- by passing arguments to it when defining the CallableModel to customize model-specific behavior
-- by using the FlowOptionsOverride context (which allows you to scope changes to specific models, specific model types or all models)
-- by setting `options` in the `meta` attribute of the CallableModel
-- by passing `_options` directly to the `__call__` method
+*   by passing arguments to it when defining the CallableModel to customize model-specific behavior
+*   by using the FlowOptionsOverride context (which allows you to scope changes to specific models, specific model types or all models)
+*   by setting `options` in the `meta` attribute of the CallableModel
+*   by passing `_options` directly to the `__call__` method
 
 For hand-written `CallableModel` classes, `@Flow.call(auto_context=True)` is
 also available when the `__call__` method should declare context fields as
@@ -436,8 +436,8 @@ print(FlowOptions.model_fields)
 For convenience (and consistency), the `CallableModel` base class comes with a `meta` attribute that stores metadata about the step as represented by the `MetaData` class.
 Usage of this is optional, and the `name` and `description` fields are mostly placeholders. At the moment
 
-- The `name` field is used by the logging evaluator to identify the model in the logs (and will be automatically set when models are loaded into the `ModelRegistry` from `hydra` configs).
-- The `description` is helpful when building a catalog of callable models from the `ModelRegistry`
+*   The `name` field is used by the logging evaluator to identify the model in the logs (and will be automatically set when models are loaded into the `ModelRegistry` from `hydra` configs).
+*   The `description` is helpful when building a catalog of callable models from the `ModelRegistry`
 
 As the number and size of workflows grows, it is useful to set these. especially for users that are trying to understand large workflows that other people have configured.
 
@@ -450,13 +450,13 @@ One of the fields on `FlowOptions` above was the evaluator. This is a hook that 
 At a high level, an evaluator is a special type of `CallableModel` that operates on a combination of the `__call__` function and the context, and returns a new function to be evaluated.
 In such a way, additional functionality can be implemented, including
 
-- Logging (i.e. `LoggingEvaluator`), which is the default
-- Local caching (i.e. `MemoryCacheEvaluator`)
-- Graph evaluator (i.e. `GraphEvaluator`)
-- Dependency tracking (not open sourced yet)
-- Disk based caching (not open sourced yet)
-- Distributed evaluation (not open sourced yet)
-- User defined evaluators
+*   Logging (i.e. `LoggingEvaluator`), which is the default
+*   Local caching (i.e. `MemoryCacheEvaluator`)
+*   Graph evaluator (i.e. `GraphEvaluator`)
+*   Dependency tracking (not open sourced yet)
+*   Disk based caching (not open sourced yet)
+*   Distributed evaluation (not open sourced yet)
+*   User defined evaluators
 
 ### In-memory Caching
 
@@ -540,19 +540,19 @@ with FlowOptionsOverride(options={"cacheable":True, "evaluator": evaluator}):
 
 At a high level, the cache key combines:
 
-- a **data token** for the serialized model/context payload
-- a **behavior token** for each callable/evaluator class that can affect the result
+*   a **data token** for the serialized model/context payload
+*   a **behavior token** for each callable/evaluator class that can affect the result
 
 For a direct `CallableModel` call, the cache key depends on:
 
-- `model.model_dump(mode="python")`
-- `compute_behavior_token(type(model))`
+*   `model.model_dump(mode="python")`
+*   `compute_behavior_token(type(model))`
 
 For a `ModelEvaluationContext`, the default structural cache key depends on:
 
-- the underlying context payload plus the function name being evaluated (`__call__` vs `__deps__`)
-- the behavior token of the underlying model class
-- the data and behavior tokens of any **non-transparent** evaluators in the chain
+*   the underlying context payload plus the function name being evaluated (`__call__` vs `__deps__`)
+*   the behavior token of the underlying model class
+*   the data and behavior tokens of any **non-transparent** evaluators in the chain
 
 `MemoryCacheEvaluator` and graph construction request an effective key for
 generated `@Flow.model` nodes. That effective key can project a runtime
@@ -627,15 +627,15 @@ This also opens up possibilities for distributed evaluation.
 Most importantly, it is straightforward to implement your own evaluators, as no single library would be able to provide evaluators to cover all use cases.
 Custom evaluators can be used to
 
-- run models on other computing platforms (i.e. `dask`, `ray`, `spark`, etc.)
-- to implement custom caching strategies (i.e. `redis`, `s3`, etc.)
-- to implement custom logging strategies
-- to implement custom evaluation strategies (i.e. `batching`)
+*   run models on other computing platforms (i.e. `dask`, `ray`, `spark`, etc.)
+*   to implement custom caching strategies (i.e. `redis`, `s3`, etc.)
+*   to implement custom logging strategies
+*   to implement custom evaluation strategies (i.e. `batching`)
 
 An evaluator is basically another form of callable model, with a few caveats
 
-- It doesn't use the `@Flow.call` decorator
-- It uses the `ModelEvaluationContext` as the context type
+*   It doesn't use the `@Flow.call` decorator
+*   It uses the `ModelEvaluationContext` as the context type
 
 The `ModelEvaluationContext` has fields for the model, the context, the function to evaluate (i.e. `__call__`), and the `FlowOptions`.
 It too, has a `__call__` method that will evaluate the function on the model with the provided context (but ignoring any options).

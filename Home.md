@@ -8,7 +8,7 @@
 <br/>
 <br/>
 
-[![Build Status](https://github.com/Point72/ccflow/actions/workflows/build.yaml/badge.svg?branch=main&event=push)](https://github.com/Point72/ccflow/actions/workflows/build.yaml)
+[![Build Status](https://github.com/Point72/ccflow/actions/workflows/build.yaml/badge.svg?branch=main\&event=push)](https://github.com/Point72/ccflow/actions/workflows/build.yaml)
 [![codecov](https://codecov.io/gh/Point72/ccflow/branch/main/graph/badge.svg)](https://codecov.io/gh/Point72/ccflow)
 [![GitHub issues](https://img.shields.io/github/issues/point72/ccflow.svg)](https://github.com/point72/ccflow/issues)
 [![License](https://img.shields.io/github/license/Point72/ccflow)](https://github.com/Point72/ccflow)
@@ -19,10 +19,10 @@ It is intended to be flexible enough to handle diverse use cases, including data
 
 The framework provides:
 
-- a way to manage hierarchical, strongly typed configurations and the relationships between them through composition
-- a way to associate user-defined functions with configurations, and in doing so, to define and name configurable workflow graphs
-- a way to manage dependency injection and inversion of control for objects in these graphs
-- flexibility in how to interact with configurations and workflows, including files/command line, native python/Jupyter notebook, Airflow/job scheduler, REST API, etc (in progress)
+*   a way to manage hierarchical, strongly typed configurations and the relationships between them through composition
+*   a way to associate user-defined functions with configurations, and in doing so, to define and name configurable workflow graphs
+*   a way to manage dependency injection and inversion of control for objects in these graphs
+*   flexibility in how to interact with configurations and workflows, including files/command line, native python/Jupyter notebook, Airflow/job scheduler, REST API, etc (in progress)
 
 It heavily leverages [pydantic](https://docs.pydantic.dev/latest/), and users are expected to implement their own configuration and workflow building blocks by implementing pydantic models.
 
@@ -53,7 +53,7 @@ conda install ccflow -c conda-forge
 
 ## Community
 
-- [Contribute](https://github.com/Point72/ccflow/wiki/Contribute) to `ccflow` and help improve the project
+*   [Contribute](https://github.com/Point72/ccflow/wiki/Contribute) to `ccflow` and help improve the project
 
 ## License
 

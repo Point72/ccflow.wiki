@@ -1,10 +1,10 @@
-- [Base Model](#base-model)
-- [Callable Model](#callable-model)
-- [Model Registry](#model-registry)
-- [Models](#models)
-- [Publishers](#publishers)
-- [Evaluators](#evaluators)
-- [Results](#results)
+*   [Base Model](#base-model)
+*   [Callable Model](#callable-model)
+*   [Model Registry](#model-registry)
+*   [Models](#models)
+*   [Publishers](#publishers)
+*   [Evaluators](#evaluators)
+*   [Results](#results)
 
 `ccflow` (Composable Configuration Flow) is a collection of tools for workflow configuration, orchestration, and dependency injection.
 It is intended to be flexible enough to handle diverse use cases, including data retrieval, validation, transformation, and loading (i.e. ETL workflows), model training, microservice configuration, and automated report generation.
@@ -39,7 +39,7 @@ Although you are free to define your own models (`BaseModel` implementations) to
 
 The following table summarizes the available models.
 
-> [!NOTE]
+> \[!NOTE]
 >
 > Some models are still in the process of being open sourced.
 
@@ -52,7 +52,7 @@ In fact, `ccflow` comes with several implementations of `PublisherModel` for com
 
 The following table summarizes the "publisher" models.
 
-> [!NOTE]
+> \[!NOTE]
 >
 > Some models are still in the process of being open sourced.
 
@@ -71,7 +71,7 @@ The following table summarizes the "publisher" models.
 | `LogPublisher`               | `ccflow.publishers` | Print data using python standard logging.                                                                                                                   |
 | `PrintJSONPublisher`         | `ccflow.publishers` | Print data in JSON format.                                                                                                                                  |
 | `PrintYAMLPublisher`         | `ccflow.publishers` | Print data in YAML format.                                                                                                                                  |
-| `PrintPydanticJSONPublisher` | `ccflow.publishers` | Print pydantic model as json. See https://docs.pydantic.dev/latest/concepts/serialization/#modelmodel_dump_json                                             |
+| `PrintPydanticJSONPublisher` | `ccflow.publishers` | Print pydantic model as json. See https://docs.pydantic.dev/latest/concepts/serialization/#modelmodel\_dump\_json                                             |
 | `ArrowDatasetPublisher`      | *Coming Soon!*      |                                                                                                                                                             |
 | `PandasDeltaPublisher`       | *Coming Soon!*      |                                                                                                                                                             |
 | `EmailPublisher`             | *Coming Soon!*      |                                                                                                                                                             |
@@ -88,7 +88,7 @@ The following table summarizes the "publisher" models.
 
 The following table summarizes the "evaluator" models.
 
-> [!NOTE]
+> \[!NOTE]
 >
 > Some models are still in the process of being open sourced.
 
@@ -139,7 +139,7 @@ with FlowOptionsOverride(options={"evaluator": retry}):
     result = my_model(my_context)
 ```
 
-> [!NOTE]
+> \[!NOTE]
 >
 > `retry_exceptions` and `no_retry_exceptions` accept either a bare exception class (as shown above,
 > the natural form in Python) or any importable exception path as a string (e.g.
@@ -157,23 +157,23 @@ Celery evaluator). Place it *inside* a parallel evaluator to retry each task ind
 An evaluator wraps *every* model evaluated in its scope (including dependencies). There are a few
 ways to control which tasks are retried and which are not, from coarse to fine:
 
-- **Scope the override to model types or instances.** `FlowOptionsOverride` can target specific
-  models, so only those get the retry evaluator while everything else uses the default:
+*   **Scope the override to model types or instances.** `FlowOptionsOverride` can target specific
+    models, so only those get the retry evaluator while everything else uses the default:
 
-  ```python
-  with FlowOptionsOverride(options={"evaluator": retry}, model_types=(FetchFromApi,)):
-      result = pipeline(context)          # only FetchFromApi instances are retried
-  ```
+    ```python
+    with FlowOptionsOverride(options={"evaluator": retry}, model_types=(FetchFromApi,)):
+        result = pipeline(context)          # only FetchFromApi instances are retried
+    ```
 
-  Use `models=(instance,)` to target a single instance instead of a type.
+    Use `models=(instance,)` to target a single instance instead of a type.
 
-- **Override per call.** Pass `_options` for a one-off retry without any surrounding context:
+*   **Override per call.** Pass `_options` for a one-off retry without any surrounding context:
 
-  ```python
-  result = my_model(context, _options={"evaluator": retry})
-  ```
+    ```python
+    result = my_model(context, _options={"evaluator": retry})
+    ```
 
-- **Pin it on the model.** Set `model.meta.options` so a model always carries its own retry policy.
+*   **Pin it on the model.** Set `model.meta.options` so a model always carries its own retry policy.
 
 #### `RetryModel`: retrying a single model declaratively
 

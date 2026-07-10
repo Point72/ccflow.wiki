@@ -10,20 +10,20 @@ Notes for editors:
 
 **Get Started**
 
-- [Installation](Installation)
-- [Design Goals](Design-Goals)
-- [Key Features](Key-Features)
-- [Flow Model](Flow-Model)
-- [First Steps](First-Steps)
+*   [Installation](Installation)
+*   [Design Goals](Design-Goals)
+*   [Key Features](Key-Features)
+*   [Flow Model](Flow-Model)
+*   [First Steps](First-Steps)
 
 **Tutorials**
 
-- [Configuration](Configuration)
-- [Workflows](Workflows)
-- [ETL](ETL)
+*   [Configuration](Configuration)
+*   [Workflows](Workflows)
+*   [ETL](ETL)
 
 **Developer Guide**
 
-- [Contributing](Contribute)
-- [Development Setup](Local-Development-Setup)
-- [Build from Source](Build-from-Source)
+*   [Contributing](Contribute)
+*   [Development Setup](Local-Development-Setup)
+*   [Build from Source](Build-from-Source)

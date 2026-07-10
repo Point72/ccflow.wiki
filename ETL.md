@@ -1,17 +1,17 @@
-- [Building an ETL System](#building-an-etl-system)
-  - [Background](#background)
-  - [Models](#models)
-    - [Context](#context)
-    - [Extract](#extract)
-  - [CLI](#cli)
-  - [Configuration](#configuration)
-  - [Remaining Models](#remaining-models)
-    - [Transform](#transform)
-    - [Load](#load)
-  - [Full Configuration](#full-configuration)
-  - [Running](#running)
-  - [Visualizing](#visualizing)
-  - [Appendix - Multiple Files](#appendix---multiple-files)
+*   [Building an ETL System](#building-an-etl-system)
+    *   [Background](#background)
+    *   [Models](#models)
+        *   [Context](#context)
+        *   [Extract](#extract)
+    *   [CLI](#cli)
+    *   [Configuration](#configuration)
+    *   [Remaining Models](#remaining-models)
+        *   [Transform](#transform)
+        *   [Load](#load)
+    *   [Full Configuration](#full-configuration)
+    *   [Running](#running)
+    *   [Visualizing](#visualizing)
+    *   [Appendix - Multiple Files](#appendix---multiple-files)
 
 # Building an ETL System
 
@@ -29,14 +29,14 @@ Some result types are provided with `ccflow`, but it is straightforward to defin
 
 Let's start with a simple set of tasks:
 
-- Extract a website's `html` content and save it
-- Given a saved `.html` file, transform it into a `csv` file of link names and corresponding URLs
-- Given a saved `.csv` file of names and URLs, load it into a queryable sqlite database
+*   Extract a website's `html` content and save it
+*   Given a saved `.html` file, transform it into a `csv` file of link names and corresponding URLs
+*   Given a saved `.csv` file of names and URLs, load it into a queryable sqlite database
 
 This is a toy example, but we will use it to put the concepts in [Workflows](Workflows) to practice.
 Additionally, we will grow our understanding of [hydra](https://hydra.cc) with a concrete example.
 
-> [!NOTE]
+> \[!NOTE]
 > Source code is available in-source, in [ccflow/examples/etl](https://github.com/Point72/ccflow/tree/main/ccflow/examples/etl).
 
 ## Models
@@ -83,9 +83,9 @@ class RestModel(CallableModel):
 
 There are a few key elements here:
 
-- **CallableModel**: Our class inherits from `CallableModel`, which means it is expected to execute given a context and return a result in a `@Flow.call` decorated `__call__` method
-- **SiteContext**\*: Our class will take a specific flavor of context, defined above
-- **GenericResult[str]**: Our class returns a `GenericResult`, which, as the name suggests, is just a generic container of a `value` (in this case, a `str`). We could've made this a custom result type as well, allowing greater type safety around our pipeline.
+*   **CallableModel**: Our class inherits from `CallableModel`, which means it is expected to execute given a context and return a result in a `@Flow.call` decorated `__call__` method
+*   **SiteContext**\*: Our class will take a specific flavor of context, defined above
+*   **GenericResult\[str]**: Our class returns a `GenericResult`, which, as the name suggests, is just a generic container of a `value` (in this case, a `str`). We could've made this a custom result type as well, allowing greater type safety around our pipeline.
 
 When we execute our `RestModel`, it will take in a `SiteContext` instance, make an `HTTP` request to the site, and return the string `html` result.
 
@@ -113,7 +113,7 @@ When we write the configuration files for our `RestModel`, we'll see how this li
 
 The second function here launches a helpful UI to browse the `hydra` configuration hierarchy we've constructed.
 
-> [!NOTE]
+> \[!NOTE]
 > These can be run directly from `ccflow`:
 > `python -m ccflow.examples.etl` and `python -m ccflow.examples.etl.explain`
 
@@ -263,7 +263,7 @@ It will uses's `hydra`'s native support for [OmegaConf](https://omegaconf.readth
 
 Our `load` does not require a publisher as it will optionally produce a `.db` file directly.
 
-> [!TIP]
+> \[!TIP]
 > `hydra` provides a lot of utilities for breaking this config across multiple files and folders,
 > providing defaults and overrides, etc. We will see an example of this below.
 
