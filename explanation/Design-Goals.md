@@ -1,11 +1,11 @@
-*   [Configuration Design Goals](#configuration-design-goals)
-    *   [Interactivity](#interactivity)
-    *   [Schemas](#schemas)
-    *   [Hierarchy](#hierarchy)
-*   [Workflow Design Goals](#workflow-design-goals)
-    *   [Ease of Use](#ease-of-use)
-    *   [Configuration](#configuration)
-    *   [Parameterization](#parameterization)
+- [Configuration Design Goals](#configuration-design-goals)
+  - [Interactivity](#interactivity)
+  - [Schemas](#schemas)
+  - [Hierarchy](#hierarchy)
+- [Workflow Design Goals](#workflow-design-goals)
+  - [Ease of Use](#ease-of-use)
+  - [Configuration](#configuration)
+  - [Parameterization](#parameterization)
 
 ## Configuration Design Goals
 
@@ -25,8 +25,8 @@ without having to resort to modifying files or leveraging command line overrides
 
 As the framework scales, the chances increase of two common types of errors:
 
-1.  Misnaming or mistyping of configuration options, that could cause the configuration to silently fail (if the parameter was optional) i.e. "threshold" vs "threshold"
-2.  Type errors and value constraints, i.e. the identifier string "12345" vs the integer 1234, or specifying that a parameter "sigma" should be non-negative.
+1. Misnaming or mistyping of configuration options, that could cause the configuration to silently fail (if the parameter was optional) i.e. "threshold" vs "threshold"
+1. Type errors and value constraints, i.e. the identifier string "12345" vs the integer 1234, or specifying that a parameter "sigma" should be non-negative.
 
 Typically, we want to catch these errors as soon as possible: when the configurations are loaded rather than when they are used. This also allows for writing testing of configurations that is decoupled from testing the logic that depends on the configurations, making it easier to spot issues quickly and easily.
 
@@ -57,11 +57,11 @@ In `ccflow`, we leverage the power of Meta's [hydra](https://hydra.cc/) library 
 
 We define a "workflow" solution to mean a library to help define and run a collection of inter-dependent tasks (or steps). We can break this down further into separate components
 
-1.  Defining (via configuration) what tasks/steps make up the workflow
-2.  Passing data between tasks, so that each task has the information that it needs from upstream tasks
-3.  Determining the order in which to run the tasks (often referred to scheduling, or more appropriately "task scheduling")
-4.  Advanced features such as caching, distributed evaluation, monitoring, UI's, etc
-5.  Automating the launch of the workflow so that it runs regularly according to some rules (also referred to as scheduling, or more appropriately "workflow scheduling")
+1. Defining (via configuration) what tasks/steps make up the workflow
+1. Passing data between tasks, so that each task has the information that it needs from upstream tasks
+1. Determining the order in which to run the tasks (often referred to scheduling, or more appropriately "task scheduling")
+1. Advanced features such as caching, distributed evaluation, monitoring, UI's, etc
+1. Automating the launch of the workflow so that it runs regularly according to some rules (also referred to as scheduling, or more appropriately "workflow scheduling")
 
 There are numerous existing packages and products in the Python ecosystem which tackle the problem of workflow management, each written with different use cases in mind and supporting different sets of requirements and features.
 We feel that most of the existing open source solutions to this problem tend to focus on (or are marketed on) the later elements in the list above rather than the earlier ones. Our approach is to focus on the components roughly in the order they are listed.

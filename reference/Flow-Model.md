@@ -4,19 +4,19 @@
 
 The design is intentionally narrow:
 
-*   ordinary unmarked parameters are regular bound inputs,
-*   `FromContext[T]` marks the only runtime/contextual inputs,
-*   `@Flow.context_transform` defines reusable contextual rewrites,
-*   `.flow.compute(...)` is the execution entry point for the full DAG,
-*   `.flow.with_context(*patches, **field_overrides)` rewires contextual inputs on one dependency edge,
-*   upstream `CallableModel`s can still be passed as ordinary inputs.
+- ordinary unmarked parameters are regular bound inputs,
+- `FromContext[T]` marks the only runtime/contextual inputs,
+- `@Flow.context_transform` defines reusable contextual rewrites,
+- `.flow.compute(...)` is the execution entry point for the full DAG,
+- `.flow.with_context(*patches, **field_overrides)` rewires contextual inputs on one dependency edge,
+- upstream `CallableModel`s can still be passed as ordinary inputs.
 
 The goal is that a reader can look at one function signature and immediately
 see:
 
-1.  which values come from runtime context,
-2.  which values must be bound as regular configuration or dependencies,
-3.  how to rewrite contextual inputs for one branch of the graph.
+1. which values come from runtime context,
+1. which values must be bound as regular configuration or dependencies,
+1. how to rewrite contextual inputs for one branch of the graph.
 
 Generated models still plug into the existing evaluator, registry, cache,
 Hydra, and serialization machinery — `@Flow.model` does not create a new
@@ -44,18 +44,19 @@ result = prefilled.flow.compute()
 assert result.value == 23
 ```
 
-> **Note:** When the function returns a plain value (like `int` above) instead
+> [!NOTE]
+> When the function returns a plain value (like `int` above) instead
 > of a `ResultBase` subclass, `@Flow.model` automatically wraps it in
 > `GenericResult`. Access the inner value with `.value`.
 
 This is the core contract:
 
-*   `a` is a regular parameter — it must be bound at construction time,
-*   `b` is contextual because it is marked with `FromContext[int]` — it can come
-    from runtime context, a contextual default stored on the model instance, or a
-    function default,
-*   `.flow.compute(...)` may carry extra ambient context for upstream graph
-    branches, but it never binds regular parameters.
+- `a` is a regular parameter — it must be bound at construction time,
+- `b` is contextual because it is marked with `FromContext[int]` — it can come
+  from runtime context, a contextual default stored on the model instance, or a
+  function default,
+- `.flow.compute(...)` may carry extra ambient context for upstream graph
+  branches, but it never binds regular parameters.
 
 Nothing is being mutated at execution time in the second example.
 `prefilled = foo(a=11, b=12)` constructs a different model instance whose
@@ -84,9 +85,9 @@ Regular parameters are the unmarked ones.
 
 They can be satisfied by:
 
-*   a literal value,
-*   a default value from the function signature,
-*   an upstream `CallableModel`.
+- a literal value,
+- a default value from the function signature,
+- an upstream `CallableModel`.
 
 When an upstream model is supplied, `@Flow.model` evaluates it with the current
 context and passes the resolved value into the function. This is how you wire
@@ -175,17 +176,17 @@ total(values=[maybe_source(), None, 2])  # valid: each list item is int | None
 
 `Dependency[...]` is intentionally narrow:
 
-*   it is interpreted only for regular `@Flow.model` parameters,
-*   it is supported inside `list`, `tuple`, and `dict` values,
-*   top-level `Dependency[...]` is rejected because direct whole-parameter dependencies
-    already cover that case,
-*   union annotations may appear inside the marked slot, such as
-    `list[Dependency[int | None]]`,
-*   union annotations may not wrap a `Dependency` marker, including optional container
-    forms like `list[Dependency[int]] | None`,
-*   it is not supported in dict keys,
-*   nested `Dependency[...]` markers are rejected,
-*   it does not add automatic behavior to handwritten `CallableModel` fields.
+- it is interpreted only for regular `@Flow.model` parameters,
+- it is supported inside `list`, `tuple`, and `dict` values,
+- top-level `Dependency[...]` is rejected because direct whole-parameter dependencies
+  already cover that case,
+- union annotations may appear inside the marked slot, such as
+  `list[Dependency[int | None]]`,
+- union annotations may not wrap a `Dependency` marker, including optional container
+  forms like `list[Dependency[int]] | None`,
+- it is not supported in dict keys,
+- nested `Dependency[...]` markers are rejected,
+- it does not add automatic behavior to handwritten `CallableModel` fields.
 
 ### Contextual Parameters
 
@@ -193,10 +194,10 @@ Contextual parameters are the ones marked with `FromContext[...]`.
 
 They can be satisfied by:
 
-*   runtime context,
-*   construction-time keyword inputs, stored as contextual defaults on the model instance,
-*   keyword callable literals for `FromContext[Callable[..., T]]` fields,
-*   function defaults.
+- runtime context,
+- construction-time keyword inputs, stored as contextual defaults on the model instance,
+- keyword callable literals for `FromContext[Callable[..., T]]` fields,
+- function defaults.
 
 Construction-time contextual defaults cannot be `CallableModel` values, because
 that would be ambiguous with dependency binding. If the contextual field itself
@@ -235,10 +236,10 @@ assert model.flow.compute(b=7).value == 17
 
 Contextual precedence is:
 
-1.  branch-local `.flow.with_context(...)` rewrites,
-2.  incoming runtime context,
-3.  contextual defaults stored on the model instance,
-4.  function defaults.
+1. branch-local `.flow.with_context(...)` rewrites,
+1. incoming runtime context,
+1. contextual defaults stored on the model instance,
+1. function defaults.
 
 ## `.flow.compute(...)`
 
@@ -247,8 +248,8 @@ execution of the whole DAG.
 
 For generated `@Flow.model` stages it accepts either:
 
-*   keyword inputs that become the ambient runtime context bag, or
-*   one context object.
+- keyword inputs that become the ambient runtime context bag, or
+- one context object.
 
 It does not accept both at the same time.
 
@@ -277,11 +278,11 @@ entrypoint: it can include extra fields needed only by upstream transformed
 dependencies. Regular parameters are still never read from runtime context.
 `compute()` enforces two guardrails on keyword inputs:
 
-*   If a key matches an **unbound** regular parameter, it raises early instead of
-    silently treating that value as configuration.
-*   If a key matches an **already-bound** regular parameter, it raises to prevent
-    accidental rebinding. Use a context object (`FlowContext`) when you need
-    ambient fields whose names collide with bound regular parameters.
+- If a key matches an **unbound** regular parameter, it raises early instead of
+  silently treating that value as configuration.
+- If a key matches an **already-bound** regular parameter, it raises to prevent
+  accidental rebinding. Use a context object (`FlowContext`) when you need
+  ambient fields whose names collide with bound regular parameters.
 
 ```python
 from ccflow import Flow, FromContext
@@ -364,12 +365,12 @@ assert result == 15
 same `FromContext[...]` language as `@Flow.model`. A transform's return type
 determines how it can be used in `with_context()`:
 
-*   **Patch transforms** return a `Mapping` (e.g. `dict[str, object]`) of
-    contextual field names to replacement values. They are passed as **positional
-    inputs** to `with_context()`.
-*   **Field transforms** return a single scalar value. They are passed as
-    **keyword inputs** to `with_context()`, keyed by the contextual field they
-    replace.
+- **Patch transforms** return a `Mapping` (e.g. `dict[str, object]`) of
+  contextual field names to replacement values. They are passed as **positional
+  inputs** to `with_context()`.
+- **Field transforms** return a single scalar value. They are passed as
+  **keyword inputs** to `with_context()`, keyed by the contextual field they
+  replace.
 
 ```python
 from datetime import date, timedelta
@@ -427,20 +428,20 @@ always apply last.
 
 Key rules:
 
-*   `with_context()` only targets contextual fields,
-*   positional inputs must be patch transforms,
-*   keyword overrides may be literals or field transforms,
-*   raw positional callables are rejected; use named `@Flow.context_transform`
-    helpers for positional patch transforms,
-*   keyword callable literals are allowed only when the target field is typed as
-    `FromContext[Callable[..., T]]`; other keyword callables must be field
-    transforms,
-*   transforms are branch-local — they only affect the wrapped dependency, not
-    the entire pipeline,
-*   patch results merge left-to-right, then keyword overrides apply last,
-*   every transform evaluates against the original incoming runtime context; if
-    multiple fields must move together, put that logic inside one patch
-    transform.
+- `with_context()` only targets contextual fields,
+- positional inputs must be patch transforms,
+- keyword overrides may be literals or field transforms,
+- raw positional callables are rejected; use named `@Flow.context_transform`
+  helpers for positional patch transforms,
+- keyword callable literals are allowed only when the target field is typed as
+  `FromContext[Callable[..., T]]`; other keyword callables must be field
+  transforms,
+- transforms are branch-local — they only affect the wrapped dependency, not
+  the entire pipeline,
+- patch results merge left-to-right, then keyword overrides apply last,
+- every transform evaluates against the original incoming runtime context; if
+  multiple fields must move together, put that logic inside one patch
+  transform.
 
 Context transforms serialize the analyzed transform contract directly in
 `serialized_config` so bound models can move through pickle and Ray workers
@@ -481,15 +482,15 @@ function body on each call, use a normal `CallableModel` subclass instead of
 
 For class-based `CallableModel` methods that want to declare context fields as
 keyword-only parameters, see `Flow.call(auto_context=...)` in
-[Workflows](Workflows#flow-decorator).
+[Defining Workflows](Defining-Workflows#controlling-the-flow-decorator).
 
 ## Introspection
 
 The public `.flow` surface is intentionally small:
 
-*   `model.flow.compute(...)`: evaluate the model,
-*   `model.flow.with_context(...)`: return a branch-local contextual wrapper,
-*   `model.flow.inspect(...)`: return a structured debugging summary.
+- `model.flow.compute(...)`: evaluate the model,
+- `model.flow.with_context(...)`: return a branch-local contextual wrapper,
+- `model.flow.inspect(...)`: return a structured debugging summary.
 
 Use `inspect(...)` when you want to understand what is bound, what is still
 contextual, and which direct dependencies are attached:
@@ -664,17 +665,17 @@ controls exactly when (and whether) the dependency executes.
 
 Use `@Flow.model` when:
 
-*   the stage logic is naturally a plain function,
-*   you want ordinary inputs to look like ordinary Python function parameters,
-*   the contextual contract is small and explicit,
-*   the main goal is easy graph authoring on top of existing ccflow machinery.
+- the stage logic is naturally a plain function,
+- you want ordinary inputs to look like ordinary Python function parameters,
+- the contextual contract is small and explicit,
+- the main goal is easy graph authoring on top of existing ccflow machinery.
 
 Use a hand-written class-based `CallableModel` when:
 
-*   the model needs custom methods or substantial internal state,
-*   the full context object is the natural primary interface,
-*   the stage is no longer best expressed as one function and a small amount of
-    wiring.
+- the model needs custom methods or substantial internal state,
+- the full context object is the natural primary interface,
+- the stage is no longer best expressed as one function and a small amount of
+  wiring.
 
 ## Troubleshooting
 
